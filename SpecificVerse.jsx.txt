@@ -1,0 +1,57 @@
+import { useState } from "react";
+import axios from "axios";
+
+export default function SpecificVerse() {
+  const [book, setBook] = useState("John");
+  const [chapter, setChapter] = useState(3);
+  const [verse, setVerse] = useState(16);
+  const [result, setResult] = useState(null);
+
+  const getVerse = async () => {
+    const res = await axios.get("http://localhost:4000/api/verse", {
+      params: { book, chapter, verse },
+    });
+    setResult(res.data);
+  };
+
+  return (
+    <div className="bg-white rounded-2xl shadow-md p-6 text-center">
+      <h2 className="text-xl font-semibold text-indigo-600 mb-4">
+        Specific Verse
+      </h2>
+      <div className="flex gap-2 justify-center mb-3">
+        <input
+          value={book}
+          onChange={(e) => setBook(e.target.value)}
+          className="border rounded p-2 w-24"
+          placeholder="Book"
+        />
+        <input
+          type="number"
+          value={chapter}
+          onChange={(e) => setChapter(e.target.value)}
+          className="border rounded p-2 w-16"
+          placeholder="Ch"
+        />
+        <input
+          type="number"
+          value={verse}
+          onChange={(e) => setVerse(e.target.value)}
+          className="border rounded p-2 w-16"
+          placeholder="Vs"
+        />
+        <button
+          onClick={getVerse}
+          className="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg"
+        >
+          Fetch
+        </button>
+      </div>
+      {result && (
+        <p className="text-gray-700 italic">
+          “{result.text}” — {result.bookname} {result.chapter}:{result.verse}
+        </p>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,38 @@
+import express from "express";
+import axios from "axios";
+import cors from "cors";
+
+const app = express();
+app.use(cors());
+
+const API_URL = "https://labs.bible.org/api/?";
+
+app.get("/api/random", async (req, res) => {
+  try {
+    const { data } = await axios.get(`${API_URL}passage=random&type=json`);
+    res.json(data[0]);
+  } catch {
+    res.status(500).json({ error: "Failed to fetch random verse" });
+  }
+});
+
+app.get("/api/verse", async (req, res) => {
+  const { book, chapter, verse } = req.query;
+  try {
+    const { data } = await axios.get(
+      `${API_URL}passage=${book}+${chapter}:${verse}&type=json`
+    );
+    res.json(data[0]);
+  } catch {
+    res.status(500).json({ error: "Failed to fetch specific verse" });
+  }
+});
+
+const PORT = 4000;
+app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
+3️⃣ Run it
+bash
+Copy code
+cd server
+npm install
+npm start
